@@ -30,6 +30,19 @@ and `python -m pytest -q tests/test_app.py` (renders every page with Streamlit's
 | `tests/` | Data-integrity and smoke tests |
 | `.streamlit/config.toml` | Base theme and server settings |
 
+## Dashboard screenshots
+
+The screenshots below show selected views from the interactive dashboard.
+
+### Executive Overview
+![Executive Overview](Screenshot%202026-12-10%20211139.png)
+
+### Profitability Ratios
+![Profitability Ratios](Screenshot%202026-12-10%20211242.png)
+
+### Cash Flow Analysis
+![Cash Flow Analysis](Screenshot%202026-12-10%20211306.png)
+
 ## Features
 
 * Pages: Executive Overview, Financial Performance, Profitability Ratios, Liquidity & Solvency, Cash Flow, Balance Sheet, Compare Years, Data/Sources/Method.
