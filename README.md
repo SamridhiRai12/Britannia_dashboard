@@ -1,72 +1,43 @@
-# Britannia Industries Ltd. - 5-Year Interactive Financial Dashboard
+<div align="center">
 
-Streamlit + Pandas + Plotly dashboard covering **FY2022 - FY2026** (years ended 31 March), built from the
-audited statements in Britannia's annual reports. Amounts are in **INR crore**; EPS is in INR.
+# Britannia Industries
+### Five-Year Interactive Financial Dashboard
 
-## Quick start
+**A financial performance explorer · FY2022–FY2026**
 
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+[![Python](https://img.shields.io/badge/Python-3B5B4B?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-3B5B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Pandas](https://img.shields.io/badge/Pandas-3B5B4B?style=flat-square&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-3B5B4B?style=flat-square&logo=plotly&logoColor=white)](https://plotly.com/)
 
-Open http://localhost:8501. Optional checks: `python tests/test_data.py` (data + calculations, no Streamlit needed)
-and `python -m pytest -q tests/test_app.py` (renders every page with Streamlit's `AppTest`).
+[**Open live dashboard ↗**](https://britanniadashboard-3amnychma8aokvq2e9uxjb.streamlit.app/)
 
-## Project structure
+</div>
 
-| File | Purpose |
-|---|---|
-| `app.py` | Streamlit UI: sidebar, filters, pages, exports, upload |
-| `data.py` | The dataset (consolidated + standalone), line-item catalogue, sources, restatement notes |
-| `calculations.py` | Derived metrics, ratios, growth, validation checks, metric definitions |
-| `charts.py` | Plotly figures |
-| `theme.py` | Dark/light palettes, CSS, Plotly styling |
-| `utils.py` | HTML tables/KPI cards, Excel export, Excel upload parser, Streamlit-version helper |
-| `financial_data.csv` | Raw line items in tidy long format (with source report and PDF page) |
-| `britannia_financials.xlsx` | Same data as an Excel workbook; also the upload template |
-| `tests/` | Data-integrity and smoke tests |
-| `.streamlit/config.toml` | Base theme and server settings |
+---
 
-## Dashboard screenshots
+## Overview
+
+An interactive financial dashboard analysing **Britannia Industries Ltd.** across FY2022–FY2026. It brings together profitability, liquidity, solvency, balance sheet and cash-flow analysis using audited annual-report data.
+
+Amounts are in **INR crore**, unless stated otherwise. EPS is in INR.
+
+## Dashboard preview
 
 The screenshots below show selected views from the interactive dashboard.
 
-### Executive Overview
+### Executive overview
 ![Executive Overview](Screenshot%202026-12-10%20211139.png)
 
-### Profitability Ratios
+### Profitability ratios
 ![Profitability Ratios](Screenshot%202026-12-10%20211242.png)
 
-### Cash Flow Analysis
+### Cash flow analysis
 ![Cash Flow Analysis](Screenshot%202026-12-10%20211306.png)
 
-## Features
+## FY2026 snapshot
 
-* Pages: Executive Overview, Financial Performance, Profitability Ratios, Liquidity & Solvency, Cash Flow, Balance Sheet, Compare Years, Data/Sources/Method.
-* Sidebar filters: statement basis (consolidated / standalone), FY range, focus FY, metric explorer, two-year comparison, other-income treatment, **Reset filters**.
-* KPI cards (revenue, EBITDA, net profit, total assets, total debt, operating cash flow, revenue growth, net profit growth) update with the focus year, basis and EBITDA setting.
-* Charts: revenue & profit trend, EBITDA/net margin, ratio comparisons, cash-flow waterfall, balance-sheet composition, revenue vs profit growth, expense breakdown, YoY growth heatmap.
-* Dark / light toggle in the sidebar.
-* Downloads: Excel (metrics, raw data, sources, definitions) and CSV.
-* **Excel upload**: replace or extend the data (see below).
-
-## Data and sources
-
-* **Consolidated** = Britannia Industries Ltd. with subsidiaries, associates and joint venture. **Standalone** = parent company only. Every page shows which basis is active; both are in the dataset.
-* Each year uses the **latest annual report that contains it**, so restated comparatives are preferred:
-  FY2026 and FY2025 -> Annual Report 2025-26; FY2024 -> 2024-25; FY2023 -> 2023-24; FY2022 -> 2022-23 (spot-checked against 2021-22).
-* The *Data, Sources & Method* page lists the report, file and **PDF page** for every year and basis, plus the formulas.
-* Restatements: FY2024 and FY2025 cash-flow lines were restated in the following year's report (details on the *Data quality* tab). The dashboard uses restated figures.
-* Missing data is shown as `n/a`. FY2022 growth rates are missing because FY2021 is outside the dataset. Standalone "share of associates" is not applicable.
-* **Links**: the source links open Britannia's corporate website (`https://www.britannia.co.in/`). Direct PDF URLs could not be verified when this project was built, so none were invented. To link straight to the PDFs, edit `REPORTS[...]["url"]` in `data.py`.
-* Page numbers refer to PDF page indices of the report files used, not printed page folios.
-
-## FY2026 dashboard snapshot
-
-The following figures are visible in the dashboard's FY2026 consolidated view (INR crore unless stated otherwise):
+<sub>Consolidated view · INR crore unless stated otherwise</sub>
 
 | Indicator | FY2026 |
 |---|---:|
@@ -80,36 +51,101 @@ The following figures are visible in the dashboard's FY2026 consolidated view (I
 | EBITDA margin | 18.5% |
 | EBIT margin | 16.7% |
 | Net profit margin | 13.2% |
-| Return on equity (ROE) | 49.6% |
-| Return on assets (ROA) | 26.1% |
-| Return on capital employed (ROCE) | 57.8% |
+| ROE | 49.6% |
+| ROA | 26.1% |
+| ROCE | 57.8% |
 
-The dashboard also provides five-year trend charts for margins, returns, cash flow by activity and cash conversion. These figures are a dashboard snapshot; users should consult the *Data, Sources & Method* page and the cited annual reports for definitions and source-level verification.
+These are dashboard snapshot figures. Refer to the *Data, Sources & Method* page and the annual reports for definitions and source-level verification.
 
-## Ratio conventions
+## What you can explore
 
-All ratios use year-end balances (no averaging). Full formulas are in the app (Definitions tab) and `calculations.py`.
+- **Performance:** Revenue, profit and expense trends.
+- **Profitability:** Gross profit, EBITDA, EBIT and net margins; ROE, ROA and ROCE.
+- **Liquidity & solvency:** Short-term liquidity and debt position.
+- **Cash flow:** Operating, investing and financing cash flows, including free cash flow.
+- **Balance sheet:** Assets, liabilities and funding composition.
+- **Compare years:** Focus-year selection and two-year comparisons.
+- **Data & sources:** Annual-report references, PDF page details, formulas and methodology.
 
-* EBITDA = (Total income - Total expenses) + Finance costs + D&A **- Other income** (default). Ticking *Treat other income as operating* keeps other income in. Exceptional items and share of associates are always excluded.
-* Gross profit = Revenue - (materials consumed + purchases of stock-in-trade + changes in inventories).
-* ROE = PAT attributable to owners / equity attributable to owners; ROA = PAT / total assets; ROCE = EBIT / (total assets - current liabilities).
-* Quick ratio = (current assets - inventories) / current liabilities. Total debt = borrowings + lease liabilities. Net debt = total debt - (cash + bank balances + current investments).
-* Free cash flow = operating cash flow - capex (acquisition of PPE, CWIP and intangibles).
+### Interactive features
 
-## Updating data with Excel
+- Consolidated and standalone statement views.
+- Financial-year range and focus-year filters.
+- Metric explorer and two-year comparison.
+- Optional other-income treatment for EBITDA.
+- Dark / light mode.
+- Excel and CSV downloads.
+- Excel upload to replace or extend the dataset.
 
-1. Download the template from the sidebar (**Update data -> Download Excel template**) or use `britannia_financials.xlsx`.
-2. Edit the `Raw_Consolidated` / `Raw_Standalone` sheets (rename them to `Consolidated` / `Standalone` if you wish; names containing those words are detected). Keep the `line_item` keys; add FY columns such as `FY2027`.
-3. Upload in the sidebar. Blank cells become *missing*. The *Data quality* tab reports any accounting-identity mismatches. **Revert to built-in data** restores the original dataset.
+## Run locally
 
-## Deploying to Streamlit Community Cloud
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-1. Push this folder to a GitHub repository (keep `app.py` at the repository root).
-2. On https://share.streamlit.io choose **New app**, select the repository, branch and `app.py`.
-3. Streamlit Cloud installs `requirements.txt` automatically. No secrets or external services are needed.
+Open `http://localhost:8501`.
 
-## Notes and limitations
+Optional checks:
 
-* Fonts load from Google Fonts; offline, the app falls back to system fonts.
-* Dark/light styling is applied with CSS on top of Streamlit's theme; minor third-party widget details can differ between Streamlit versions.
-* This is an analytical tool, not investment advice. Re-check figures against the source reports before relying on them.
+```bash
+python tests/test_data.py
+python -m pytest -q tests/test_app.py
+```
+
+## Project structure
+
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit interface, filters, pages, exports and upload |
+| `data.py` | Financial dataset, sources and restatement notes |
+| `calculations.py` | Derived metrics, ratios and validation checks |
+| `charts.py` | Plotly visualisations |
+| `theme.py` | Dark/light palettes and styling |
+| `utils.py` | KPI cards, tables and Excel utilities |
+| `financial_data.csv` | Raw financial data in tidy long format |
+| `britannia_financials.xlsx` | Excel workbook and upload template |
+| `tests/` | Data-integrity and application smoke tests |
+
+## Data, methodology & definitions
+
+- **Consolidated** includes Britannia Industries Ltd. with subsidiaries, associates and joint venture. **Standalone** represents the parent company only.
+- Each year uses the latest annual report available in the project that contains it; restated comparatives are preferred.
+- FY2024 and FY2025 cash-flow lines were restated in the following year's report; the dashboard uses the restated figures.
+- Missing values are shown as `n/a`. FY2022 growth rates are unavailable because FY2021 is outside the dataset.
+- Ratios use year-end balances, not average balances. Full formulas are available in the app and `calculations.py`.
+- EBITDA, gross profit, ROE, ROA, ROCE, quick ratio, total debt, net debt and free cash flow follow the definitions documented in the application.
+
+The *Data, Sources & Method* page lists the report, file and PDF page for each year and statement basis. PDF page numbers refer to file page indices, not printed page folios.
+
+## Updating the data with Excel
+
+1. Download the template from the sidebar or use `britannia_financials.xlsx`.
+2. Edit the `Raw_Consolidated` / `Raw_Standalone` sheets. Keep the `line_item` keys and add FY columns as needed.
+3. Upload the workbook in the sidebar.
+4. Review the *Data quality* tab for accounting-identity mismatches. Use *Revert to built-in data* to restore the original dataset.
+
+## Deployment
+
+1. Push the project folder to GitHub with `app.py` at the repository root.
+2. Open [Streamlit Community Cloud](https://share.streamlit.io).
+3. Select **New app**, choose this repository, branch and `app.py`.
+4. Deploy. Streamlit Cloud installs packages from `requirements.txt`.
+
+## Notes & limitations
+
+- Fonts load from Google Fonts; system fonts are used offline.
+- Dark/light styling is applied with CSS on top of Streamlit's theme; minor widget details can vary by Streamlit version.
+- This dashboard is an analytical learning project, not investment advice. Re-check figures against source reports before relying on them.
+
+---
+
+<div align="center">
+
+**Built as an academic financial analytics project.**
+
+[Back to GitHub profile](https://github.com/SamridhiRai12)
+
+</div>
