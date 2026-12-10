@@ -51,6 +51,28 @@ and `python -m pytest -q tests/test_app.py` (renders every page with Streamlit's
 * **Links**: the source links open Britannia's corporate website (`https://www.britannia.co.in/`). Direct PDF URLs could not be verified when this project was built, so none were invented. To link straight to the PDFs, edit `REPORTS[...]["url"]` in `data.py`.
 * Page numbers refer to PDF page indices of the report files used, not printed page folios.
 
+## FY2026 dashboard snapshot
+
+The following figures are visible in the dashboard's FY2026 consolidated view (INR crore unless stated otherwise):
+
+| Indicator | FY2026 |
+|---|---:|
+| Revenue from operations | ₹19,452 crore |
+| Net profit (PAT) | ₹2,537 crore |
+| Total assets | ₹9,732 crore |
+| Total debt | ₹1,380 crore |
+| Operating cash flow | ₹2,612 crore |
+| Free cash flow | ₹2,406 crore |
+| Gross profit margin | 41.9% |
+| EBITDA margin | 18.5% |
+| EBIT margin | 16.7% |
+| Net profit margin | 13.2% |
+| Return on equity (ROE) | 49.6% |
+| Return on assets (ROA) | 26.1% |
+| Return on capital employed (ROCE) | 57.8% |
+
+The dashboard also provides five-year trend charts for margins, returns, cash flow by activity and cash conversion. These figures are a dashboard snapshot; users should consult the *Data, Sources & Method* page and the cited annual reports for definitions and source-level verification.
+
 ## Ratio conventions
 
 All ratios use year-end balances (no averaging). Full formulas are in the app (Definitions tab) and `calculations.py`.
